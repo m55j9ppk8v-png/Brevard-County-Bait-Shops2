@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brevard County Florida Live Bait Shops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .search-box {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #searchInput:focus {
+            border-color: #764ba2;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .shops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            animation: fadeIn 1.5s ease-in;
+        }
+        
+        .shop-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .shop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .shop-name {
+            color: #667eea;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .shop-info {
+            color: #555;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: start;
+        }
+        
+        .shop-info strong {
+            min-width: 80px;
+            color: #333;
+        }
+        
+        .shop-info a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        
+        .shop-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+        
+        .location-badge {
+            background: #4CAF50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            .shops-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-buttons {
+                gap: 8px;
+            }
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎣 Brevard County Live Bait Shops</h1>
+            <p class="subtitle">Your guide to bait shops from Titusville to Melbourne Beach</p>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by name, location, or services...">
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All Shops</button>
+            <button class="filter-btn" data-filter="Melbourne">Melbourne</button>
+            <button class="filter-btn" data-filter="Cocoa Beach">Cocoa Beach</button>
+            <button class="filter-btn" data-filter="Titusville">Titusville</button>
+            <button class="filter-btn" data-filter="Palm Bay">Palm Bay</button>
+            <button class="filter-btn" data-filter="Other">Other Areas</button>
+        </div>
+        
+        <div class="shops-grid" id="shopsGrid"></div>
+    </div>
+
+    <script>
+        const shops = [
+            {
+                name: "Rigg's Outpost",
+                address: "990 E Melbourne Ave, Melbourne, FL 32901",
+                phone: "(321) 676-8030",
+                city: "Melbourne",
+                services: ["Live Bait", "Tackle", "Fishing Gear", "Outdoor Equipment"],
+                pricing: "Call for current prices",
+                website: "riggsoutpost.com"
+            },
+            {
+                name: "Titusville Bait & Tackle",
+                address: "1103 Garden Street, Titusville, FL 32796",
+                phone: "(321) 264-0996",
+                city: "Titusville",
+                services: ["Live Bait", "Tackle", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                website: "titusvillebaitandtackle.com"
+            },
+            {
+                name: "Palm Bay Marina Bait Shop",
+                address: "4350 Dixie Hwy NE, Palm Bay, FL 32905",
+                phone: "(321) 723-0851",
+                city: "Palm Bay",
+                services: ["Live Bait", "Marina Services", "Boat Ramps"],
+                pricing: "Call for current prices",
+                website: "palmbaymarina.com"
+            },
+            {
+                name: "Cocoa Beach Bait & Tackle",
+                address: "1872 East Merritt Island Causeway, Merritt Island, FL",
+                phone: "(321) 453-8900",
+                city: "Cocoa Beach",
+                services: ["Live Bait", "Tackle", "Fishing Gear"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Black Dog Bait & Tackle",
+                address: "207 Ocean Ave, Melbourne Beach, FL 32951",
+                phone: "(321) 725-1200",
+                city: "Melbourne Beach",
+                services: ["Live Bait", "Tackle", "Surf Fishing Gear"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Long Point Bait & Tackle",
+                address: "100 Long Point Rd, Melbourne Beach, FL 32951",
+                phone: "(321) 984-4131",
+                city: "Melbourne Beach",
+                services: ["Live Bait", "Tackle", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Waters Edge Bait & Tackle",
+                address: "Port Canaveral, next to Jetty Park boat ramps",
+                phone: "(321) 868-1929",
+                city: "Port Canaveral",
+                services: ["Live Bait", "Tackle", "Jetty Park Access"],
+                pricing: "Call for current prices",
+                website: "watersedgebaitandtackle.net"
+            },
+            {
+                name: "Shut Up & Fish",
+                address: "260 N Orlando Ave, Cocoa Beach, FL 32931",
+                phone: "(321) 784-9004",
+                city: "Cocoa Beach",
+                services: ["Live Bait", "Tackle", "Fishing Gear"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Strike Zone Fishing",
+                address: "2771 W New Haven Ave, Melbourne, FL 32904",
+                phone: "(321) 956-3474",
+                city: "Melbourne",
+                services: ["Live Bait", "Tackle", "Fishing Equipment"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Palm Bay Bait & Tackle",
+                address: "4210 Dixie Hwy NE, Palm Bay, FL 32905",
+                phone: "(321) 725-8819",
+                city: "Palm Bay",
+                services: ["Live Bait", "Tackle", "Fishing Supplies"],
+                pricing: "Call for current prices",
+                website: null
+            },
+            {
+                name: "Bucktail Bait & Tackle",
+                address: "5120 S US Highway 1, Grant, FL",
+                phone: "(321) 821-4440",
+                city: "Grant",
+                services: ["Live Bait", "Tackle", "Fishing Gear"],
+                pricing: "Call for current prices",
+                website: null
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        function renderShops(filteredShops) {
+            const grid = document.getElementById('shopsGrid');
+            grid.innerHTML = '';
+            
+            filteredShops.forEach(shop => {
+                const card = document.createElement('div');
+                card.className = 'shop-card';
+                card.innerHTML = `
+                    <div class="shop-name">
+                        ${shop.name}
+                        <span class="location-badge">${shop.city}</span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Address:</strong>
+                        <span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(shop.address)}" target="_blank">${shop.address}</a></span>
+                    </div>
+                    <div class="shop-info">
+                        <strong>Phone:</strong>
+                        <span><a href="tel:${shop.phone.replace(/[^0-9]/g, '')}">${shop.phone}</a></span>
+                    </div>
+                    ${shop.website ? `<div class="shop-info">
+                        <strong>Website:</strong>
+                        <span><a href="https://${shop.website}" target="_blank">${shop.website}</a></span>
+                    </div>` : ''}
+                    <div class="shop-info">
+                        <strong>Pricing:</strong>
+                        <span style="color: #764ba2; font-style: italic;">${shop.pricing}</span>
+                    </div>
+                    <div style="margin-top: 15px;">
+                        ${shop.services.map(service => `<span class="tag">${service}</span>`).join('')}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterShops() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = shops;
+
+            if (currentFilter !== 'all') {
+                if (currentFilter === 'Other') {
+                    filtered = filtered.filter(shop => 
+                        !['Melbourne', 'Cocoa Beach', 'Titusville', 'Palm Bay'].includes(shop.city)
+                    );
+                } else {
+                    filtered = filtered.filter(shop => shop.city.includes(currentFilter));
+                }
+            }
+
+            if (searchTerm) {
+                filtered = filtered.filter(shop => 
+                    shop.name.toLowerCase().includes(searchTerm) ||
+                    shop.address.toLowerCase().includes(searchTerm) ||
+                    shop.city.toLowerCase().includes(searchTerm) ||
+                    shop.services.some(service => service.toLowerCase().includes(searchTerm))
+                );
+            }
+
+            renderShops(filtered);
+        }
+
+        document.getElementById('searchInput').addEventListener('input', filterShops);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                filterShops();
+            });
+        });
+
+        renderShops(shops);
+    </script>
+</body>
+</html>
